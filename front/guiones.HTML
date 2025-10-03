@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Catálogo con getElementById</title>
+    <style>
+        .producto {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px;
+            width: 300px;
+            display: inline-block;
+        }
+
+        .stock {
+            color: green;
+            font-weight: bold;
+        }
+
+        .boton {
+            background-color: #007bff;
+            color: white;
+            padding: 8px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Tarjeta Producto 1 -->
+    <div class="producto">
+        <img src="https://p3-ofp.static.pub//fes/cms/2024/05/17/3zz4tjr0any82ulx8kvrbqzbpl0tnm586635.png" width="100%">
+        <h3>Lenovo I7. Tope Gama</h3>
+        <p>150 €</p>
+        <p>Descripción lo que sea</p>
+        <p class="stock">Stock disponible: <span id="stock1">12</span> unidades</p>
+        <button id="boton1" class="boton">Añadir al carrito</button>
+    </div>
+
+    <!-- Tarjeta Producto 2 -->
+    <div class="producto">
+        <img src="https://thumb.pccomponentes.com/w-530-530/articles/1082/10828802/2567-hp-pavilion-16-af0008ns-intel-core-ultra-7-155u-16gb-1tb-ssd-mx-570-16-comprar.jpg"
+            width="100%">
+        <h3>HP Pavilion</h3>
+        <p>150 €</p>
+        <p>Descripción lo que sea</p>
+        <p class="stock">Stock disponible: <span id="stock2">12</span> unidades</p>
+        <button id="boton2" class="boton">Añadir al carrito</button>
+    </div>
+
+    <script>
+        // Producto 1
+        let boton1 = document.getElementById("boton1");
+        let stock1 = document.getElementById("stock1");
+
+        boton1.addEventListener("click", () => {
+            let actual = parseInt(stock1.innerText);
+            if (actual > 0) {
+                stock1.innerText = actual - 1;
+            } else {
+                alert("¡Producto 1 sin stock!");
+            }
+        });
+
+        // Producto 2
+        let boton2 = document.getElementById("boton2");
+        let stock2 = document.getElementById("stock2");
+
+        boton2.addEventListener("click", () => {
+            let actual = parseInt(stock2.innerText);
+            if (actual > 0) {
+                stock2.innerText = actual - 1;
+            } else {
+                alert("¡Producto 2 sin stock!");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
